@@ -1,9 +1,13 @@
 # datagen/small/
 
-Writes the small dataset to `data/small/`, following [`data/README.md`](../../data/README.md).
+Generates the small dataset into `data/small/`.
 
-It is a **fixture**: a few users, a dozen products, and a few orders, written by hand. It is small enough to check any Part 2 query result by eye, and it includes deliberate edge cases that a wrong query gets wrong (for example, a user with no orders, an active cart with no items, an order with two payment attempts, repeated views of the same product).
+```bash
+.venv/bin/python -m datagen.small.generate
+```
 
-Use it to **write and debug queries**. Use the big dataset to measure their performance.
+Run from the repo root. Rerun before working: dates are relative to the moment you generate.
 
-Status: in progress.
+- 6 users (including Sarah), 12 products, 14 orders. Small enough to check query results by hand.
+- The data is defined in `datagen/common/fixture.py`.
+- Use it to write and debug the Part 2 queries.
