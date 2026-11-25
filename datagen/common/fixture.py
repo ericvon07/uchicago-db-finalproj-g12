@@ -16,8 +16,10 @@ Timestamps are relative ("N days ago at HH:MM", UTC) and resolved by build(now),
 """
 
 # Data Generator to start writing and testing the problem 2 queries.
-# Fixture code was 100% written by AI.
-# Data contracts were decided by the group during our planning. Data sampling from SMALL version matches what is required in Part 2 problem statement.
+# Fixture/Catalog code was 100% written by AI.
+
+# Data contracts were decided by our group during planning.
+# Data sampling from SMALL version matches what is required in Part 2 problem statement.
 
 import random
 from collections import defaultdict
