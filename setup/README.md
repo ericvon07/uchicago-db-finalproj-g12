@@ -7,7 +7,7 @@ Run every command from the **repo root**.
 ## Prerequisites
 
 - **Docker Desktop**, open and running.
-- **Python 3.10+** with the project environment: `python3 -m venv .venv` and then `.venv/bin/pip install -r requirements.txt`. `schema.sh` uses `.venv/bin/python` to set up MongoDB.
+- **Python 3.12+** with the project environment: `python3 -m venv .venv` and then `.venv/bin/pip install -r requirements.txt`. `schema.sh` uses `.venv/bin/python` to set up MongoDB.
 
 ## Services
 
@@ -26,15 +26,17 @@ Run every command from the **repo root**.
 
 | What | Command |
 |---|---|
-| Start the databases | `docker compose -f setup/docker-compose.yml up -d --wait` |
-| Check status (all should be `healthy`) | `docker compose -f setup/docker-compose.yml ps` |
-| Create or reset the empty structure | `bash setup/schema.sh` |
-| Stop (data is kept) | `docker compose -f setup/docker-compose.yml down` |
-| Stop and delete all data | `docker compose -f setup/docker-compose.yml down -v` |
+| Start the databases | `make up` |
+| Check status (all should be `healthy`) | `make ps` |
+| Create or reset the empty structure | `make schema` |
+| Stop (data is kept) | `make down` |
+| Stop and delete all data | `make wipe` |
+
+Each one wraps a `docker compose -f setup/docker-compose.yml ...` or `bash setup/schema.sh` command; see the `Makefile`.
 
 `up --wait` returns only when every healthcheck passes, so the next command can assume the databases accept connections. MySQL takes about 20–30 seconds on a fresh start.
 
-`schema.sh` is **idempotent**: each step drops what exists and recreates it, so running it once or many times gives the same result. Use it any time you want a clean, empty structure.
+`make schema` is **idempotent**: each step drops what exists and recreates it, so running it once or many times gives the same result. Use it any time you want a clean, empty structure.
 
 ## Opening each database
 
