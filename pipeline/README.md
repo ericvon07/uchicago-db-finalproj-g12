@@ -1,19 +1,26 @@
 # pipeline/
 
-Moves a generated dataset from `data/<name>/` into the databases. Works the same for `small` and `big`, as long as the files follow [`data/README.md`](../data/README.md). Status: planned.
+Moves a generated dataset from `data/<name>/` into the databases. Works for any dataset that follows [`data/README.md`](../data/README.md).
 
-```
-data/<name>/ ──► load ──► MySQL + MongoDB (+ Redis sessions)
-                               │
-                               ▼
-                             sync ──► Redis + Neo4j
+```bash
+make small     # schema + generate + load + sync, all in one
+make check     # count what each database holds
 ```
 
-| Step | Content |
+Step by step, `make small` runs:
+
+```bash
+bash setup/schema.sh                        # start from empty databases
+.venv/bin/python -m datagen.small.generate  # write data/small/
+.venv/bin/python -m pipeline.load small     # data/small/ -> MySQL, MongoDB, Redis sessions
+.venv/bin/python -m pipeline.sync           # MySQL + MongoDB -> Redis copies, Neo4j graph
+```
+
+| File | What it does |
 |---|---|
-| load | Reads the CSV and JSONL files and inserts them into MySQL (in foreign-key order), MongoDB, and the Redis sessions |
-| sync | Reads MySQL and MongoDB and builds the derived copies: Redis carts, stock, recently viewed, and view counts; the Neo4j graph |
+| `connections.py` | Connects to each database, with the settings of `setup/docker-compose.yml`. |
+| `load.py` | Loads the CSV files into MySQL (in foreign-key order), the JSONL files into MongoDB, and the sessions into Redis. |
+| `check.py` | Prints row, document, key, node, and relationship counts per database. |
+| `sync.py` | Builds the derived copies from MySQL and MongoDB: Redis carts, stock, recently viewed, view counts, and the Neo4j graph. Rebuilds from scratch on every run; keeps the Redis sessions. |
 
-`sync` plays the role of the background jobs described in Part 1: every derived copy can be rebuilt from its source at any time.
-
-Run `bash setup/schema.sh` first to start from an empty structure.
+`load` expects empty databases. If you load twice, it stops and asks you to run `schema.sh` again.
