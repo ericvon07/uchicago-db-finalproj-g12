@@ -7,7 +7,7 @@ COMPOSE := docker compose -f setup/docker-compose.yml
 PYTHON  := .venv/bin/python
 
 # These names are commands, not files to build.
-.PHONY: help install up down ps wipe schema small check typecheck
+.PHONY: help install up down ps wipe schema small check typecheck run
 
 help:            ## List the commands
 	@awk -F ':.*## ' '/^[a-z]+:.*## / {printf "  %-10s %s\n", $$1, $$2}' Makefile
@@ -41,3 +41,6 @@ check:           ## Count what each database holds
 
 typecheck:       ## Run mypy on the Python code
 	.venv/bin/mypy --strict datagen pipeline setup/mongo
+
+run:             ## Run one Part 2 task: make run T=03
+	bash queries/run.sh $(T)
