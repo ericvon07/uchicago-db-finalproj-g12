@@ -13,28 +13,22 @@ All stores share the identifiers issued by MySQL (`user_id`, `product_id`, `vari
 
 ## Quick start
 
-Requirements: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (running) and Python 3.10+.
+Requirements: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (running) and Python 3.12+. Run every command from the repo root.
 
 ```bash
-# 1. Python environment (once)
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-
-# 2. Start the four databases (first run downloads the images)
-docker compose -f setup/docker-compose.yml up -d --wait
-
-# 3. Create the empty structure: tables, collections, indexes, constraints
-bash setup/schema.sh
+make install   # once: Python environment and packages
+make small     # start the databases, create the structure, load the small dataset
+make check     # count what each database holds
 ```
 
-Run every command from the repo root. Details, ports and credentials are in [`setup/README.md`](setup/README.md).
+`make` alone lists every command. Details, ports and credentials are in [`setup/README.md`](setup/README.md).
 
 ## Repository layout
 
 ```
 .
 ├── README.md                    project overview and quick start (this file)
-├── Makefile                     project commands (to do)
+├── Makefile                     project commands (`make` lists them)
 ├── requirements.txt             Python packages used by the scripts
 │
 ├── setup/                       start the databases and create their empty structure
