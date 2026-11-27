@@ -18,5 +18,5 @@ JOIN ecommerce.shipments as shipping on o.order_id = shipping.order_id
 JOIN ecommerce.shipping_options as shipping_opt on shipping.shipping_option_id = shipping_opt.shipping_option_id
 JOIN ecommerce.product_variants as pv on o_items.variant_id = pv.variant_id
 JOIN ecommerce.products as products on pv.product_id = products.product_id
-WHERE (users.name = "Sarah") AND (p.status != "declined")
+WHERE (users.name = 'Sarah') AND (p.status <> 'declined')
 ORDER BY o.order_id;
