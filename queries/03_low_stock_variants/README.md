@@ -5,3 +5,8 @@
 **Stores:** MySQL
 
 **Expected result (small dataset):**
+
+**Group assumptions:**
+
+- Reads stock from MySQL (source of truth), not the Redis copy 
+- Out-of-stock variantes are included as low stock.

@@ -5,3 +5,8 @@
 **Stores:** MySQL
 
 **Expected result (small dataset):**
+
+**Group assumptions:**
+
+- Converted = the cart became an order (status = 'converted').
+- Carts created exactly 30 days ago are included.

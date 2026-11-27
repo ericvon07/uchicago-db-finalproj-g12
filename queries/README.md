@@ -32,3 +32,8 @@ make run T=03     # run task 3
 | 11 | [`11_unconverted_carts_pct`](11_unconverted_carts_pct/) | MySQL |
 | 12 | [`12_bought_with_headphones`](12_bought_with_headphones/) | Neo4j |
 | 13 | [`13_users_last_purchase`](13_users_last_purchase/) | MySQL |
+
+## Group assumptions
+
+- "Sarah" means a user named Sarah, with the name being unique in the data.
+- Dates are UTC
