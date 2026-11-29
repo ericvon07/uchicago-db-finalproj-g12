@@ -17,6 +17,7 @@ for file in "$task"*; do
   case "$file" in
     *.sql)    dc exec -T -e MYSQL_PWD=root mysql mysql -uroot --table ecommerce < "$file" ;;
     *.cypher) dc exec -T neo4j cypher-shell -u neo4j -p password123 --format plain < "$file" ;;
+    *.js)     dc exec -T mongo mongosh ecommerce --quiet < "$file" | sed -E 's/^(ecommerce> )+//; s/^(\| )+//' ;;
     *.py)     py "$file" ;;
   esac
 done
