@@ -4,4 +4,3 @@
 
 **Stores:** Redis
 
-**Expected result (small dataset):**

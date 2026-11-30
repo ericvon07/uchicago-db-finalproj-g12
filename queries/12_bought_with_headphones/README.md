@@ -4,4 +4,3 @@
 
 **Stores:** Neo4j
 
-**Expected result (small dataset):**

@@ -4,7 +4,6 @@
 
 **Stores:** MySQL
 
-**Expected result (small dataset):**
 
 **Group assumptions:**
 

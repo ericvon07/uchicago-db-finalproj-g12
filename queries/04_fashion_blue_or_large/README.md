@@ -4,8 +4,6 @@
 
 **Stores:** MySQL
 
-**Expected result (small dataset):**
-
 **Group assumptions:**
 
 - Available means the variant has stock_quantity > 0

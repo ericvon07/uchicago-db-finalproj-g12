@@ -4,8 +4,6 @@
 
 **Stores:** MySQL
 
-**Expected result (small dataset):**
-
 **Group assumptions:**
 
 - Cancelled orders count as purchases, since actively Sarah decided to buy it

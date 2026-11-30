@@ -4,4 +4,3 @@
 
 **Stores:** MongoDB
 
-**Expected result (small dataset):**

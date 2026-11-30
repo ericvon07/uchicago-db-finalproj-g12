@@ -4,4 +4,3 @@
 
 **Stores:** MySQL, MongoDB
 
-**Expected result (small dataset):**
