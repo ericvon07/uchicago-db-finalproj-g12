@@ -9,7 +9,7 @@ make run T=03     # run task 3
 
 ## Conventions
 
-- Each query file is named after its store and written in that store's language: `mysql.sql`, `mongo.js` (mongosh), `redis.py`, `neo4j.cypher`.
+- Each query file is named after its store and written in that store's language: `mysql.sql`, `mongo.js` (mongosh), `redis_query.py`, `neo4j.cypher`.
 - `mongo.js` runs in mongosh, like the shell used in class: no `print` needed, each expression's result is shown. For more than 20 documents, end the query with `.toArray()`.
 - A task that uses several stores has one file per store plus `app.py`, which runs them and combines the results. `make run` runs `app.py` when it exists, otherwise each query file.
 - Python files get their connection from `pipeline/connections.py`: `from pipeline import connections`.

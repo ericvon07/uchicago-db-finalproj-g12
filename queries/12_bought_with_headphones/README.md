@@ -4,3 +4,6 @@
 
 **Stores:** Neo4j
 
+**Group assumptions:**
+
+- If an order has two headphones and one scarf, for example, this scarf would be counted twice. Once for each headphone.
