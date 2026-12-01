@@ -40,12 +40,12 @@ make check     # count what each database holds
 │   └── neo4j/constraints.cypher Neo4j uniqueness constraints
 │
 ├── datagen/                     synthetic data generators
-│   ├── common/                  definitions shared by both generators (planned)
-│   ├── small/                   small dataset for writing and checking queries (planned)
+│   ├── common/                  code and data shared by both generators
+│   ├── small/                   small dataset for writing and checking queries
 │   └── big/                     full-scale dataset for Part 3 (planned)
 │
 ├── data/                        generator output (git-ignored, except its README)
-├── pipeline/                    loads generated data and builds the derived stores (planned)
-├── queries/                     the 13 Part 2 tasks (planned)
+├── pipeline/                    loads generated data and builds the derived stores
+├── queries/                     the 13 Part 2 tasks, one folder each (`make run T=03`)
 └── bench/                       Part 3 runtimes and execution plans (planned)
 ```
