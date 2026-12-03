@@ -44,3 +44,17 @@ typecheck:       ## Run mypy on the Python code
 
 run:             ## Run one Part 2 task: make run T=03
 	bash queries/run.sh $(T)
+
+
+
+.PHONY: generate-big big validate
+
+generate-big:
+	.venv/bin/python -m datagen.big.generate
+
+big: generate-big schema
+	.venv/bin/python -m pipeline.load big
+	.venv/bin/python -m pipeline.sync
+
+validate:
+	.venv/bin/python -m datagen.big.validate

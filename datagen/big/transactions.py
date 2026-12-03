@@ -1,6 +1,4 @@
-# lee todo
-# carts, orders, payments, shipments, returns
-
+# Generates synthetic carts, orders, order items, payments, shipments, and returns for Part 3.
 
 import random
 from datetime import timedelta
@@ -34,6 +32,8 @@ def generate_transactions(
 ):
     rng = random.Random(seed)
 
+    # Each table has an independent ID counter.
+    # Start at 10000 to avoid collisions with the fixture.
     ids = {
         table: count(10000)
         for table in TRANSACTION_TABLES
@@ -46,15 +46,18 @@ def generate_transactions(
         for p in products
     }
 
-    # Repeated customer activity and popular products.
+    # Designate 10% of product variants as popular
+    # to create a non-uniform purchasing distribution.
     popular = rng.sample(
         variants,
         k=max(1, len(variants) // 10)
     )
 
     def basket():
+        # Bias 40% of baskets toward popular variants.
         pool = popular if rng.random() < 0.4 else variants
 
+        # Select 1-4 distinct variants with 1-3 units each.
         return [
             (variant, rng.randint(1, 3))
             for variant in rng.sample(
@@ -83,6 +86,8 @@ def generate_transactions(
 
         age = (now - ordered_at).days
 
+        # Assign order statuses based on order age
+        # and estimated shipping duration.
         if rng.random() < 0.03:
             status = "cancelled"
         elif age >= shipping["estimated_days"] + 1:
@@ -132,6 +137,7 @@ def generate_transactions(
             purchased_items.append(item)
             yield "order_items", item
 
+        # Calculate the denormalized order total from item prices, sales tax, and shipping fees.
         tax = money(subtotal * TAX_RATE)
         fee = shipping["fee"]
         total = money(subtotal + tax + fee)
@@ -147,6 +153,7 @@ def generate_transactions(
             "total_amount": total
         }
 
+        # Use synthetic payment-provider tokens instead of storing sensitive payment information.
         yield "payments", {
             "payment_id": next(ids["payments"]),
             "order_id": order_id,
@@ -195,7 +202,7 @@ def generate_transactions(
                 "expected_delivery_date": delivery_date
             }
 
-        # Some delivered orders produce returns.
+        # Generate returns for approximately 7% of eligible delivered orders, allowing time after delivery.
         if (
             status == "delivered"
             and age >= shipping["estimated_days"] + 10
@@ -210,10 +217,12 @@ def generate_transactions(
 
             product = product_map[variant["product_id"]]
 
+            # Returned quantity cannot exceed purchased quantity.
             quantity = rng.randint(1, item["quantity"])
 
             amount = item["unit_price"] * quantity
 
+            # Calculate the refund after applying the product-specific restocking fee.
             restocking_fee = money(
                 amount * product["restocking_fee_pct"] / 100
             )
@@ -255,11 +264,15 @@ def generate_transactions(
         ):
             cart_id = next(ids["carts"])
 
-            created_at = now - timedelta(
-                days=rng.randint(
-                    1, 28 if status == "active" else 364
-                )
-            )
+            # Active carts were recently updated.
+            # Automatically abandoned carts have been inactive
+            # for at least 30 days.
+            if status == "active":
+                days_ago = rng.randint(1, 28)
+            else:
+                days_ago = rng.randint(31, 364)
+
+            created_at = now - timedelta(days=days_ago)
 
             yield "carts", {
                 "cart_id": cart_id,
