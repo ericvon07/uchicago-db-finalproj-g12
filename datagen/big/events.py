@@ -1,5 +1,5 @@
-# lee todo
-# sessions and behavioural events
+# Generates synthetic behavioral events and
+# active user sessions for Part 3.
 
 
 from datetime import timedelta
@@ -35,11 +35,13 @@ def generate_events(
         p["product_id"] for p in products
     ]
 
+    # Designate 10% of products as popular to simulate non-uniform customer browsing behavior.
     popular_products = rng.sample(
         product_ids,
         k=max(1, len(product_ids) // 10)
     )
 
+    # Map each product to its valid variants to maintain consistency in cart addition events.
     variants_by_product = {}
 
     for variant in variants:
@@ -51,11 +53,13 @@ def generate_events(
 
         user_id = rng.choice(user_ids)
 
+        # Distribute historical events throughout the past 365 days, up to the generation time.
         timestamp = now - timedelta(
             days=rng.randint(0, 364),
             seconds=rng.randint(0, 86399)
         )
 
+        # Weighted event distribution: 60% views, 20% searches, 15% clicks, 5% cart additions.
         event_type = rng.choices(
             [
                 "product_view",
@@ -67,6 +71,7 @@ def generate_events(
             k=1
         )[0]
 
+        # Group historical events by user and UTC hour to approximate historical browsing sessions.
         event = {
             "event_id": f"big-event-{10000 + i}",
             "user_id": user_id,
@@ -87,7 +92,7 @@ def generate_events(
             event["results_count"] = rng.randint(0, 100)
 
         else:
-
+            # Bias 40% of product selections toward the popular subset of the catalog.
             product_id = rng.choice(
                 popular_products
                 if rng.random() < 0.4
@@ -127,14 +132,15 @@ def generate_sessions(rng, now, users):
     for user in users:
 
         user_id = user["user_id"]
-
+        
+        # Assign one or two distinct devices per user to simulate multi-device access.
         devices = rng.sample(
             DEVICES,
             k=rng.randint(1, 2)
         )
 
         for device in devices:
-
+            # Generate recent login timestamps for temporary sessions stored in Redis.
             yield {
                 "session_id": (
                     f"live-big-{user_id}-{device}"

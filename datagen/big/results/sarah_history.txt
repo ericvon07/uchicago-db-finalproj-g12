@@ -1,0 +1,6 @@
+Sarah's orders: 6
+Sarah's headphone orders: 2
+Sarah's returns: 2
+Sarah's cart devices: (('tablet',), ('laptop',), ('phone',))
+Sarah's views in past six months: 11
+Sarah's searches in past 30 days: 8

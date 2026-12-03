@@ -1,11 +1,9 @@
-# lee todo
-# products, variants, category-specific attributes
+
+# Generates synthetic products, variants, inventory, and category-specific attributes for Part 3.
 
 
-import random
 from decimal import Decimal
 from itertools import product
-
 
 def generate_catalog(rng, count, categories):
     products = []
@@ -16,6 +14,8 @@ def generate_catalog(rng, count, categories):
 
     for product_id in range(10000, 10000 + count):
 
+        # Weighted product distribution:
+        # 20% headphones, 50% fashion, 30% home decor.
         category_id = rng.choices(
             [1, 2, 3],
             weights=[20, 50, 30],
@@ -24,6 +24,7 @@ def generate_catalog(rng, count, categories):
 
         category = categories[category_id]
 
+        # Define category-specific attributes and available sizes and colors.
         if category_id == 1:
             name = rng.choice([
                 "Wireless Headphones",
@@ -32,7 +33,7 @@ def generate_catalog(rng, count, categories):
                 "Bluetooth Headphones"
             ])
 
-            price = Decimal(rng.randint(30, 400))
+            price = Decimal(rng.randint(3000, 40000)) / Decimal(100)
 
             attributes = {
                 "battery_life_hours": rng.randint(10, 60),
@@ -54,7 +55,7 @@ def generate_catalog(rng, count, categories):
                 "Casual Jacket"
             ])
 
-            price = Decimal(rng.randint(15, 200))
+            price = Decimal(rng.randint(1500, 20000)) / Decimal(100)
 
             attributes = {
                 "material": rng.choice([
@@ -78,7 +79,7 @@ def generate_catalog(rng, count, categories):
                 "Stoneware Planter"
             ])
 
-            price = Decimal(rng.randint(10, 150))
+            price = Decimal(rng.randint(1000, 15000)) / Decimal(100)
 
             attributes = {
                 "ceramic_type": rng.choice([
@@ -98,6 +99,7 @@ def generate_catalog(rng, count, categories):
 
         name = f"{name} {product_id}"
 
+        # MySQL stores core product information and pricing.    
         products.append({
             "product_id": product_id,
             "category_id": category_id,
@@ -108,6 +110,8 @@ def generate_catalog(rng, count, categories):
             )
         })
 
+        # MongoDB stores descriptive attributes.
+        # product_id matches the corresponding MySQL record.
         documents.append({
             "product_id": product_id,
             "name": name,
@@ -115,8 +119,12 @@ def generate_catalog(rng, count, categories):
             "attributes": attributes
         })
 
+        # Generate every size and color combination.
+        # Each variant has its own SKU and stock quantity.
         for size, color in product(sizes, colors):
 
+            # Generate varied inventory levels, including
+            # low-stock and out-of-stock variants.
             stock = rng.choices(
                 [
                     rng.randint(0, 4),

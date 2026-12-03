@@ -1,0 +1,32 @@
+.venv/bin/python -m pipeline.check
+mysql
+  categories: 3
+  products: 5000
+  product_variants: 26047
+  shipping_options: 3
+  users: 10000
+  addresses: 10001
+  carts: 113332
+  cart_items: 283594
+  orders: 100000
+  order_items: 250350
+  payments: 100001
+  shipments: 96969
+  returns: 6468
+mongo
+  products: 5000
+  user_events: 500000
+redis
+  session:*  15011 keys
+  cart:*  3335 keys
+  stock:*  26047 keys
+  recent:*  10000 keys
+  product_views: 4999 products
+neo4j
+  (Category): 3
+  (Product): 5000
+  (User): 10000
+  [BELONGS_TO]: 5000
+  [BOUGHT_TOGETHER]: 236530
+  [PURCHASED]: 241825
+  [VIEWED]: 297470

@@ -1,5 +1,5 @@
-# Lee todo
-# Main program coordinating generation
+# Coordinates full-scale synthetic data generation
+# and writes the dataset using shared utilities.
 
 
 import argparse
@@ -25,7 +25,7 @@ from datagen.big.events import (
 
 
 def main():
-
+    # Allow configurable dataset sizes for testing and reproducible full-scale data generation.
     parser = argparse.ArgumentParser()
 
     parser.add_argument("--seed", type=int, default=42)
@@ -37,6 +37,7 @@ def main():
 
     args = parser.parse_args()
 
+    # Use a supplied reference timestamp for reproducibility, or the current UTC time for a new dataset.
     if args.as_of:
         now = datetime.fromisoformat(
             args.as_of.replace("Z", "+00:00")
@@ -53,6 +54,7 @@ def main():
 
     rng = random.Random(args.seed)
 
+    # Preserve the original fixture, including Sarah's shopping history and predefined query test cases.
     fixture = build(now)
     dataset = Dataset("big")
 
@@ -63,6 +65,7 @@ def main():
         "user_events": args.events
     }
 
+    # Count existing fixture records so the final dataset meets the requested totals without duplicating data.
     existing = {
         "users": len(fixture.tables["users"]),
         "products": len(fixture.tables["products"]),
@@ -81,6 +84,7 @@ def main():
 
     counts = {}
 
+    # Combine existing and generated rows without materializing the entire dataset in memory.
     def write_table(name, rows):
         counts[f"mysql/{name}"] = dataset.write_table(
             name,
@@ -92,6 +96,7 @@ def main():
             f"{counts[f'mysql/{name}']:,} rows"
         )
 
+    # Write MongoDB documents using the same shared identifiers as the relational records.
     def write_collection(name, documents):
         counts[f"mongo/{name}"] = (
             dataset.write_collection(
@@ -112,6 +117,8 @@ def main():
     print(f"Seed: {args.seed}")
     print(f"As of: {now.isoformat()}")
 
+
+    # Generate parent entities before dependent transactions and behavioral events.
     users, addresses = generate_customers(
         rng,
         args.users - existing["users"],
@@ -124,6 +131,7 @@ def main():
         CATEGORIES
     )
 
+    # Reuse existing reference data from the fixture.
     write_table("categories", [])
     write_table("shipping_options", [])
 
@@ -159,6 +167,7 @@ def main():
 
         write_table(table, rows)
 
+    # Use independent random seeds for transaction, behavioral event, and session generation.
     events = generate_events(
         random.Random(args.seed + 2),
         args.events - existing["user_events"],
@@ -187,6 +196,7 @@ def main():
         f"{counts['redis/sessions']:,} sessions"
     )
 
+    # Record generation parameters and actual row counts for reproducibility, validation, and documentation.
     metadata = {
         "seed": args.seed,
         "generated_as_of": now.isoformat(),

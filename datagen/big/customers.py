@@ -1,5 +1,6 @@
-# lee todo
-# users and addresses
+
+# Generates synthetic users and their associated addresses
+# for the full-scale Part 3 dataset.
 
 
 from datetime import timedelta
@@ -37,6 +38,10 @@ def generate_customers(rng, count, now):
 
         city, state, postal_code = rng.choice(LOCATIONS)
 
+    # Accounts are created before the 12-month activity
+    # window to ensure purchases and behavior events
+    # never occur before the user's account exists.
+
         created_at = now - timedelta(
             days=rng.randint(365, 730)
         )
@@ -45,6 +50,8 @@ def generate_customers(rng, count, now):
             "user_id": user_id,
             "name": f"{first_name} {last_name}",
             "email": f"user{user_id}@example.test",
+            # Placeholder for synthetic accounts only.
+            # These are not functional authentication credentials.
             "password_hash": "synthetic-placeholder",
             "created_at": created_at
         })

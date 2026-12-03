@@ -1,0 +1,52 @@
+.venv/bin/python -m datagen.big.validate
+
+=== MINIMUM DATA COUNTS ===
+[PASS] users: 10,000 >= 10,000
+[PASS] products: 5,000 >= 5,000
+[PASS] orders: 100,000 >= 100,000
+[PASS] User events: 500,000 >= 500,000
+
+=== TIMESTAMP VALIDATION ===
+Earliest order: 2025-12-04 06:17:25
+Latest order: 2026-12-03 05:58:09
+[PASS] Orders fall within the past 12 months
+Earliest event: 2025-12-03 05:59:48+00:00
+Latest event: 2026-12-03 05:59:17+00:00
+[PASS] Behavioral events fall within the past 12 months
+
+=== SARAH'S HISTORY ===
+[PASS] Exactly one Sarah
+[PASS] Sarah has at least five recent orders
+[PASS] Sarah purchased headphones
+[PASS] Sarah has at least one return
+[PASS] Sarah has recent product views
+[PASS] Sarah has searches within 30 days
+[PASS] Sarah used at least two cart devices
+
+=== RELATIONAL INTEGRITY ===
+[PASS] No negative stock quantities
+[PASS] At most one active cart per user
+[PASS] Order totals match order items
+[PASS] Returned quantities are valid
+[PASS] Orders reference the correct converted carts
+
+=== MYSQL AND MONGODB ===
+[PASS] All required product categories exist
+[PASS] Every product has at least one variant
+[PASS] Product IDs match across MySQL and MongoDB
+[PASS] All event user IDs exist in MySQL
+[PASS] All event product IDs exist in MySQL
+[PASS] Cart events reference the correct product variant
+
+=== REDIS CONSISTENCY ===
+[PASS] Redis stock matches MySQL
+[PASS] Redis cart quantities match MySQL
+[PASS] Redis view counts match MongoDB
+
+=== NEO4J CONSISTENCY ===
+[PASS] Neo4j user IDs match MySQL
+[PASS] Neo4j product IDs match MySQL
+[PASS] Neo4j total view counts match MongoDB
+
+=== VALIDATION SUMMARY ===
+30/30 checks passed
