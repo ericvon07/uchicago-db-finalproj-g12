@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "generated_as_of": "2026-12-03T05:59:46+00:00",
+  "targets": {
+    "users": 10000,
+    "products": 5000,
+    "orders": 100000,
+    "user_events": 500000
+  },
+  "counts": {
+    "mysql/categories": 3,
+    "mysql/shipping_options": 3,
+    "mysql/users": 10000,
+    "mysql/addresses": 10001,
+    "mysql/products": 5000,
+    "mysql/product_variants": 26047,
+    "mongo/products": 5000,
+    "mysql/carts": 113332,
+    "mysql/cart_items": 283594,
+    "mysql/orders": 100000,
+    "mysql/order_items": 250350,
+    "mysql/payments": 100001,
+    "mysql/shipments": 96969,
+    "mysql/returns": 6468,
+    "mongo/user_events": 500000,
+    "redis/sessions": 15011
+  }
+}

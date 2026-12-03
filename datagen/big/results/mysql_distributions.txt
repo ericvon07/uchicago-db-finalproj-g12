@@ -1,0 +1,11 @@
+=== ORDER STATUS DISTRIBUTION ===
+delivered 96021
+cancelled 3032
+shipped 724
+placed 223
+
+=== INVENTORY DISTRIBUTION ===
+Out of stock: 819
+Low stock (1-4): 3066
+Moderate stock (5-20): 9219
+High stock (21+): 12943

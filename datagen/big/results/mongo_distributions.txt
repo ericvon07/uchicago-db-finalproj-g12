@@ -1,0 +1,10 @@
+=== PRODUCT CATEGORY DISTRIBUTION ===
+Fashion 2519 (50.38%)
+Home Decor 1513 (30.26%)
+Headphones 968 (19.36%)
+
+=== BEHAVIORAL EVENT DISTRIBUTION ===
+product_view 299664 (59.93%)
+search 99942 (19.99%)
+product_click 75297 (15.06%)
+cart_add 25097 (5.02%)
