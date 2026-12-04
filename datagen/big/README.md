@@ -1,85 +1,50 @@
-# Full-Scale Synthetic Data Generation
+# datagen/big/
 
-## Overview
+Writes the full-scale dataset to `data/big/`: the fixture from `common/` (including Sarah's history and the Part 2 edge cases) plus seeded synthetic users, products, transactions, events, and sessions.
 
-The full-scale generator extends the existing small fixture with synthetic customer, product, transaction, behavioral event, and session records to satisfy the data requirements of Part 3.
-
-The original fixture is preserved, including Sarah's shopping history and predefined query edge cases.
-
-## Implementation
-
-| Module | Responsibility |
+| Module | Generates |
 |---|---|
-| `customers.py` | Synthetic users and addresses |
-| `catalog.py` | Products, variants, inventory, and category-specific attributes |
+| `customers.py` | Users and addresses |
+| `catalog.py` | Products, variants with stock, and category-specific attributes |
 | `transactions.py` | Carts, orders, order items, payments, shipments, and returns |
 | `events.py` | Behavioral events and active sessions |
-| `generate.py` | Integrated dataset generation and file writing |
-| `validate.py` | Dataset integrity and cross-database consistency checks |
+| `generate.py` | Runs the modules above and writes the files and `metadata.json` |
+| `validate.py` | Checks the loaded databases (30 checks) |
 
-The generator reuses the shared fixture and writing utilities in `datagen/common/`.
+## Running
 
-## Full-scale execution
-
-From the repository root, with Docker running:
+From the repo root, with Docker running:
 
 ```bash
-make install
-make big
-make check
-make validate
+make big        # generate + schema + load + sync (deletes existing data)
+make check      # count what each database holds
+make validate   # run the 30 checks
 ```
 
-Note: `make big` resets the existing local database contents before loading the generated dataset.
-
-To generate data without loading it into the databases:
+Step by step, `make big` runs:
 
 ```bash
-make generate-big
+make generate-big                         # write data/big/ only
+make schema                               # empty databases
+.venv/bin/python -m pipeline.load big     # data/big/ -> MySQL, MongoDB, Redis sessions
+.venv/bin/python -m pipeline.sync         # Redis copies and the Neo4j graph
 ```
 
-## Step-by-step execution
+### Options
 
-The individual stages can also be executed separately:
+`generate.py` accepts `--seed` (default 42), `--users`, `--products`, `--orders`, `--events`, and `--as-of` (reference timestamp; default: now). Smaller sizes are useful for a quick test; pass the same sizes to `validate.py`:
 
 ```bash
-make generate-big
-make schema
-.venv/bin/python -m pipeline.load big
-.venv/bin/python -m pipeline.sync
-make check
-make validate
+.venv/bin/python -m datagen.big.generate --users 100 --products 100 --orders 1000 --events 5000
+# load and sync as above, then:
+.venv/bin/python -m datagen.big.validate --users 100 --products 100 --orders 1000 --events 5000
 ```
 
-## Reduced-scale testing
+Every run overwrites `data/big/`.
 
-The generator supports configurable dataset sizes for preliminary testing.
+## Results
 
-```bash
-.venv/bin/python -m datagen.big.generate \
-  --users 100 \
-  --products 100 \
-  --orders 1000 \
-  --events 5000
-```
-
-After loading and synchronizing the reduced dataset, run:
-
-```bash
-.venv/bin/python -m datagen.big.validate \
-  --users 100 \
-  --products 100 \
-  --orders 1000 \
-  --events 5000
-```
-
-Reduced-scale generation writes to `data/big/` and replaces any previously generated files in that directory.
-
-## Full-scale dataset results
-
-The full-scale generator successfully produced the following records:
-
-| Entity | Required minimum | Generated count |
+| Entity | Required | Generated |
 |---|---:|---:|
 | Users | 10,000 | 10,000 |
 | Products | 5,000 | 5,000 |
@@ -87,59 +52,34 @@ The full-scale generator successfully produced the following records:
 | User events | 500,000 | 500,000 |
 | Product variants | — | 26,047 |
 | Addresses | — | 10,001 |
-| Shopping carts | — | 113,332 |
+| Carts | — | 113,332 |
 | Cart items | — | 283,594 |
 | Order items | — | 250,350 |
 | Payments | — | 100,001 |
 | Shipments | — | 96,969 |
 | Returns | — | 6,468 |
-| Sessions | — | 15,011 |
+| Sessions (Redis, 30-minute TTL) | — | 15,011 |
 
-## Data validation
+Redis copies and the Neo4j graph are not generated; `pipeline/sync.py` derives them from MySQL and MongoDB.
 
-The generator was successfully tested at two scales:
+Validation passed 30/30 at both full scale and reduced scale (100 users, 100 products, 1,000 orders, 5,000 events):
 
-- Reduced dataset: 100 users, 100 products, 1,000 orders, and 5,000 events.
-- Full dataset: 10,000 users, 5,000 products, 100,000 orders, and 500,000 events.
-
-Both datasets passed all 30 implemented validation checks after loading and synchronization.
-
-| Validation category | Passed |
+| Category | Passed |
 |---|---:|
-| Minimum data counts | 4/4 |
-| Timestamp validation | 2/2 |
+| Minimum counts | 4/4 |
+| Timestamps within range | 2/2 |
 | Sarah's shopping history | 7/7 |
 | Relational integrity | 5/5 |
 | MySQL and MongoDB consistency | 6/6 |
 | Redis consistency | 3/3 |
 | Neo4j consistency | 3/3 |
-| **Total** | **30/30** |
 
-## Reproducibility
+The recorded outputs (counts, distributions, Sarah's history, validation log, metadata) are in [`results/`](results/).
 
-The default random seed is 42. The generation timestamp, target sizes, and actual record counts are recorded in `data/big/metadata.json`.
-
-The validated full-scale dataset was generated using the reference timestamp `2026-12-03T05:59:46+00:00`.
-
-To reproduce that dataset using the same generator version:
+## Reproducing the validated dataset
 
 ```bash
-.venv/bin/python -m datagen.big.generate \
-  --seed 42 \
-  --as-of "2026-12-03T05:59:46+00:00"
+.venv/bin/python -m datagen.big.generate --seed 42 --as-of "2026-12-03T05:59:46+00:00"
 ```
 
-For performance evaluation involving relative date ranges, generate a fresh dataset using the current timestamp when appropriate.
-
-## Generated files
-
-Generated files are stored in `data/big/`:
-
-- `mysql/`: Relational CSV files.
-- `mongo/`: Product and behavioral event JSONL files.
-- `redis/`: Session JSONL files.
-- `metadata.json`: Generation parameters and record counts.
-
-Redis caches and Neo4j relationships are constructed through the existing synchronization pipeline rather than generated independently.
-
-Generated datasets are excluded from Git and can be reproduced using the generator.
+Then load and sync as above. Note that a fixed `--as-of` in the past shifts the relative windows of tasks 2, 6, and 11; for the benchmark, `make big` (as of now) is the better choice.

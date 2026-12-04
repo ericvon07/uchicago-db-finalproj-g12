@@ -1,13 +1,10 @@
 # datagen/small/
 
-Generates the small dataset into `data/small/`.
+Writes the small dataset to `data/small/`: 6 users (including Sarah), 12 products, 14 orders, small enough to check query results by hand. The data itself is in [`common/fixture.py`](../common/fixture.py).
 
 ```bash
-.venv/bin/python -m datagen.small.generate
+make small                                   # generate, load, and sync
+.venv/bin/python -m datagen.small.generate   # generate only
 ```
 
-Run from the repo root. Rerun before working: dates are relative to the moment you generate.
-
-- 6 users (including Sarah), 12 products, 14 orders. Small enough to check query results by hand.
-- The data is defined in `datagen/common/fixture.py`.
-- Use it to write and debug the Part 2 queries.
+Dates are relative to the moment of generation, so regenerate before working if the data is a few days old.

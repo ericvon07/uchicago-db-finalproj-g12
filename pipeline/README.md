@@ -3,14 +3,14 @@
 Moves a generated dataset from `data/<name>/` into the databases. Works for any dataset that follows [`data/README.md`](../data/README.md).
 
 ```bash
-make small     # schema + generate + load + sync, all in one
+make small     # or make big: schema + generate + load + sync
 make check     # count what each database holds
 ```
 
 Step by step, `make small` runs:
 
 ```bash
-bash setup/schema.sh                        # start from empty databases
+bash setup/schema.sh                        # empty databases
 .venv/bin/python -m datagen.small.generate  # write data/small/
 .venv/bin/python -m pipeline.load small     # data/small/ -> MySQL, MongoDB, Redis sessions
 .venv/bin/python -m pipeline.sync           # MySQL + MongoDB -> Redis copies, Neo4j graph
@@ -18,9 +18,9 @@ bash setup/schema.sh                        # start from empty databases
 
 | File | What it does |
 |---|---|
-| `connections.py` | Connects to each database, with the settings of `setup/docker-compose.yml`. |
-| `load.py` | Loads the CSV files into MySQL (in foreign-key order), the JSONL files into MongoDB, and the sessions into Redis. |
-| `check.py` | Prints row, document, key, node, and relationship counts per database. |
-| `sync.py` | Builds the derived copies from MySQL and MongoDB: Redis carts, stock, recently viewed, view counts, and the Neo4j graph. Rebuilds from scratch on every run; keeps the Redis sessions. |
+| `connections.py` | Connects to each database with the settings of `setup/docker-compose.yml`. |
+| `load.py` | Loads the CSVs into MySQL (parents before children), the JSONL files into MongoDB, and the sessions into Redis. Expects empty databases and stops if data is already there. |
+| `sync.py` | Rebuilds the derived copies from scratch: Redis carts, stock, recently viewed, and view counts, and the whole Neo4j graph. Keeps the Redis sessions. |
+| `check.py` | Prints row, document, key, node, and relationship counts. |
 
-`load` expects empty databases. If you load twice, it stops and asks you to run `schema.sh` again.
+The Redis keys and the graph model are described in [`setup/README.md`](../setup/README.md#redis-no-structure-file).

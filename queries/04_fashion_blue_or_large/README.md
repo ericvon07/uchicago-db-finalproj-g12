@@ -1,11 +1,12 @@
-# Task 4
+# Task 4: Fashion products available in blue or size L
 
 > Retrieve all products in the "fashion" category that are available in blue or in size large.
 
-**Stores:** MySQL
+- **Stores:** MySQL
+- **Run:** `make run T=04`
 
-**Group assumptions:**
+## Group assumptions
 
-- Available means the variant has stock_quantity > 0
-- large is represented by L in our database
-- Each product is listed once in this query, even if variants match
+- "Available" means the matching variant has `stock_quantity > 0`.
+- Size large is stored as `L`.
+- Each product is listed once, even if several of its variants match.

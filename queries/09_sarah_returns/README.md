@@ -1,12 +1,12 @@
-# Task 9
+# Task 9: Sarah's returns
 
 > List all items Sarah has returned, with the refund or exchange status, the refund amount, and any restocking fee.
 
-**Stores:** MySQL
+- **Stores:** MySQL
+- **Run:** `make run T=09`
 
+## Group assumptions
 
-**Group assumptions:**
-
-- Returned product is the order item's variant not the exchanged variant
-- Exchanges have no rofund amount and no restocking fee
-- Includes returns in any status, not only completed ones
+- The returned product is the variant Sarah ordered, not the one she got in exchange.
+- Exchanges have no refund amount and no restocking fee.
+- Returns in any status are included, not only completed ones.
