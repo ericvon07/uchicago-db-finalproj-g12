@@ -83,7 +83,7 @@ Redis has no schema. `schema.sh` only runs `FLUSHALL` to delete every key. The s
 | `cart:<user_id>` | hash | field = `variant_id`, value = quantity (no prices) |
 | `stock:<variant_id>` | string | stock count, copied from MySQL |
 | `recent:<user_id>` | list | recently viewed `product_id`s, most recent first, capped at 20 |
-| `product_views` | sorted set | member = `product_id`, score = number of views |
+| `product_views` | sorted set | member = `product_id`, score = number of views (0 for products never viewed) |
 | `product:<product_id>` | string | cached product page (JSON); 10-minute TTL |
 
 ### Neo4j: `neo4j/constraints.cypher`

@@ -36,7 +36,7 @@ Summary:
             "[\"search\", \"search\"]"
           ],
           "timestamp": [
-            "[new Date(9223372036854775807), new Date(1793771302682)]"
+            "[new Date(9223372036854775807), new Date(1793773181705)]"
           ]
         }
       }
@@ -71,7 +71,7 @@ Full explain output:
               },
               {
                 "timestamp": {
-                  "$gte": "2026-11-04 05:48:22.682000"
+                  "$gte": "2026-11-04 06:19:41.705000"
                 }
               }
             ]
@@ -118,7 +118,7 @@ Full explain output:
                     "[\"search\", \"search\"]"
                   ],
                   "timestamp": [
-                    "[new Date(9223372036854775807), new Date(1793771302682)]"
+                    "[new Date(9223372036854775807), new Date(1793773181705)]"
                   ]
                 }
               }
@@ -138,7 +138,7 @@ Full explain output:
                   "$and": [
                     {
                       "timestamp": {
-                        "$gte": "2026-11-04 05:48:22.682000"
+                        "$gte": "2026-11-04 06:19:41.705000"
                       }
                     },
                     {
@@ -249,7 +249,7 @@ Full explain output:
                     "[\"search\", \"search\"]"
                   ],
                   "timestamp": [
-                    "[new Date(9223372036854775807), new Date(1793771302682)]"
+                    "[new Date(9223372036854775807), new Date(1793773181705)]"
                   ]
                 },
                 "keysExamined": 8,
@@ -443,7 +443,7 @@ Full explain output:
           "user_id": 101,
           "event_type": "search",
           "timestamp": {
-            "$gte": "2026-11-04 05:48:22.682000"
+            "$gte": "2026-11-04 06:19:41.705000"
           }
         }
       },

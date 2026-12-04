@@ -79,9 +79,13 @@ def sync_redis() -> None:
         r.rpush(f"recent:{user_id}", *product_ids)
 
     # product_views -> sorted set, member = product_id, score = number of views.
-    r.zadd(
-        "product_views", {str(product_id): n for product_id, n in view_counts.items()}
-    )
+    # Every product is a member: a product that was never viewed gets a score of 0,
+    # so task 5 lists all products and not only the viewed ones.
+    views: dict[str, int] = {
+        str(row["product_id"]): 0 for row in query_mysql("SELECT product_id FROM products")
+    }
+    views.update({str(product_id): n for product_id, n in view_counts.items()})
+    r.zadd("product_views", views)
 
     print(
         f"  redis  cart lines: {len(cart_rows)}, recent lists: {len(recent)}, products with views: {len(view_counts)}"
@@ -133,7 +137,15 @@ def sync_neo4j() -> None:
         last_viewed.setdefault(pair, event["timestamp"])
 
     with connections.neo4j() as driver:
-        driver.execute_query("MATCH (n) DETACH DELETE n")
+        # Empty the graph in batches: deleting a full-size graph in one transaction
+        # runs out of transaction memory. IN TRANSACTIONS needs session.run.
+        with driver.session() as session:
+            session.run(
+                "MATCH ()-[r]->() CALL { WITH r DELETE r } IN TRANSACTIONS OF 20000 ROWS"
+            ).consume()
+            session.run(
+                "MATCH (n) CALL { WITH n DELETE n } IN TRANSACTIONS OF 20000 ROWS"
+            ).consume()
         driver.execute_query(
             "UNWIND $rows AS row CREATE (:User {user_id: row.user_id, name: row.name})",
             rows=query_mysql("SELECT user_id, name FROM users"),

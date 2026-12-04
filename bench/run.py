@@ -186,14 +186,15 @@ def main() -> None:
                     "O(log N + M) for N members and M returned."
                 )
         plan_file.write_text(plan + "\n")
+        times = [round(t, 6) for t in times]
         median = statistics.median(times)
         results.append(
             {
                 "task": number,
                 "folder": folder,
                 "stores": stores,
-                "runs_seconds": [round(t, 6) for t in times],
-                "median_seconds": round(median, 6),
+                "runs_seconds": times,
+                "median_seconds": median,
                 "rows": rows,
                 "under_limit": median < LIMIT_SECONDS,
                 "plan_file": f"bench/plans/{plan_file.name}",
