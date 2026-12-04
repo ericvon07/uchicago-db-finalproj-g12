@@ -40,6 +40,14 @@ The full-scale generator preserves the original fixture, including Sarah's shopp
 
 Note: `make small` and `make big` reset the existing local database contents before loading their respective datasets.
 
+### Performance evaluation (Part 3)
+
+```bash
+make bench     # time the 13 tasks (median of 3 runs) and save their execution plans
+```
+
+Run it after `make big`. It writes the results table to [`bench/results.md`](bench/results.md) and one execution plan per task to `bench/plans/`. Details are in [`bench/README.md`](bench/README.md).
+
 To generate the full dataset without loading it into the databases:
 
 ```bash
