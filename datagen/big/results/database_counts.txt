@@ -21,7 +21,7 @@ redis
   cart:*  3335 keys
   stock:*  26047 keys
   recent:*  10000 keys
-  product_views: 4999 products
+  product_views: 5000 products
 neo4j
   (Category): 3
   (Product): 5000
