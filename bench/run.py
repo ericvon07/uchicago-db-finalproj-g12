@@ -5,11 +5,13 @@ Run from the repo root, with the databases up and the big dataset loaded:
 
     make bench            (or: .venv/bin/python -m bench.run)
 
-For each task it:
+It measures every task twice: "before", without the optimizations in
+bench/optimizations.py, and "after", with them. The optimizations stay applied
+when it ends. In each phase, for each task, it:
   - runs the task RUNS times and records every runtime and the median;
   - saves the execution plan to bench/plans/ (EXPLAIN ANALYZE in MySQL,
     explain("executionStats") in MongoDB, PROFILE in Neo4j; Redis has none);
-  - writes the summary table to bench/results.md and bench/results.json.
+and then it writes the before/after table to bench/results.md and bench/results.json.
 
 What is timed: sending the query from Python and fetching every result row.
   - MySQL and Neo4j tasks run the query file in queries/ unchanged.
@@ -31,7 +33,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from bench import mongo_tasks
+from bench import mongo_tasks, optimizations
 from pipeline import connections
 
 RUNS = 3
@@ -152,15 +154,17 @@ def measure(run: Callable[[], int]) -> tuple[list[float], int]:
     return times, rows
 
 
-def main() -> None:
-    PLANS.mkdir(parents=True, exist_ok=True)
+def measure_all(phase: str) -> list[dict[str, Any]]:
+    """Times every task and saves its plan as bench/plans/task_NN_<phase>.txt."""
+    print(f"\n== {phase}")
     mysql = connections.mysql()
+    mysql.autocommit(True)  # no open transaction, so indexes can be created or dropped later
     mongo = connections.mongo()
     neo4j = connections.neo4j()
     results = []
 
     for number, folder, stores, kind in TASKS:
-        plan_file = PLANS / f"task_{number:02d}.txt"
+        plan_file = PLANS / f"task_{number:02d}_{phase}.txt"
         if kind == "mysql":
             times, rows = measure(lambda: run_mysql(mysql, folder))
             plan = plan_mysql(mysql, folder)
@@ -207,11 +211,33 @@ def main() -> None:
 
     neo4j.close()
     mysql.close()
+    return results
+
+
+def main() -> None:
+    PLANS.mkdir(parents=True, exist_ok=True)
+
+    # Before: without the optimizations in bench/optimizations.py. After: with them.
+    optimizations.drop()
+    before = measure_all("before")
+    optimizations.apply()
+    after = measure_all("after")
+
+    for b, a in zip(before, after):
+        if b["rows"] != a["rows"]:
+            print(f"WARNING: task {b['task']} returned {b['rows']} rows before and {a['rows']} after")
 
     when = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     (ROOT / "bench" / "results.json").write_text(
-        json.dumps({"measured_at": when, "runs": RUNS, "results": results}, indent=2) + "\n"
+        json.dumps(
+            {"measured_at": when, "runs": RUNS, "before": before, "after": after}, indent=2
+        )
+        + "\n"
     )
+
+    def ms(values: list[float]) -> str:
+        return ", ".join(f"{v * 1000:.2f}" for v in values)
+
     lines = [
         "# Benchmark results",
         "",
@@ -219,16 +245,23 @@ def main() -> None:
         f"Python {platform.python_version()}. Median of {RUNS} runs, in milliseconds "
         f"(limit: {LIMIT_SECONDS * 1000:.0f} ms).",
         "",
-        "| Task | Stores | Run 1 (ms) | Run 2 (ms) | Run 3 (ms) | Median (ms) | Rows | Under 2 s | Plan |",
-        "|---:|---|---:|---:|---:|---:|---:|:---:|---|",
+        "Before: the schema in `setup/`. After: with the indexes in `bench/optimizations.py`.",
+        "",
+        "| Task | Stores | Before: runs | Before: median | After: runs | After: median | Change | Rows | Under 2 s |",
+        "|---:|---|---|---:|---|---:|---:|---:|:---:|",
     ]
-    for r in results:
-        runs = " | ".join(f"{t * 1000:.2f}" for t in r["runs_seconds"])
+    for b, a in zip(before, after):
+        change = (a["median_seconds"] - b["median_seconds"]) / b["median_seconds"] * 100
         lines.append(
-            f"| {r['task']} | {r['stores']} | {runs} | {r['median_seconds'] * 1000:.2f} | "
-            f"{r['rows']} | {'yes' if r['under_limit'] else 'NO'} | "
-            f"[plan](plans/{Path(r['plan_file']).name}) |"
+            f"| {b['task']} | {b['stores']} | {ms(b['runs_seconds'])} | "
+            f"{b['median_seconds'] * 1000:.2f} | {ms(a['runs_seconds'])} | "
+            f"{a['median_seconds'] * 1000:.2f} | {change:+.0f}% | {a['rows']} | "
+            f"{'yes' if b['under_limit'] and a['under_limit'] else 'NO'} |"
         )
+    lines += [
+        "",
+        "Execution plans: `plans/task_NN_before.txt` and `plans/task_NN_after.txt`.",
+    ]
     (ROOT / "bench" / "results.md").write_text("\n".join(lines) + "\n")
     print("\nwrote bench/results.md, bench/results.json and bench/plans/")
 

@@ -3,4 +3,6 @@
 
 SELECT ROUND(SUM(carts.status <> 'converted') / COUNT(carts.cart_id) * 100, 2) as not_converted_pct
     FROM ecommerce.carts as carts
-    WHERE DATEDIFF(CURDATE(),carts.created_at) <= 30;
+    -- Same rows as DATEDIFF(CURDATE(), carts.created_at) <= 30, written without a
+    -- function on the column so that an index on created_at can be used.
+    WHERE carts.created_at >= CURDATE() - INTERVAL 30 DAY;

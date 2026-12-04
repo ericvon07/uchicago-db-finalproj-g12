@@ -1,0 +1,9 @@
+-> Group aggregate: sum((products.base_price * cart_item.quantity)), sum(cart_item.quantity)  (cost=11404 rows=8416) (actual time=0.322..22.5 rows=3336 loops=1)
+    -> Nested loop left join  (cost=10562 rows=8416) (actual time=0.311..20.8 rows=8311 loops=1)
+        -> Nested loop left join  (cost=7617 rows=8416) (actual time=0.309..16 rows=8311 loops=1)
+            -> Nested loop left join  (cost=4671 rows=8416) (actual time=0.307..10.6 rows=8311 loops=1)
+                -> Index lookup on carts using idx_carts_status (status='active'), with index condition: (carts.`status` = 'active')  (cost=550 rows=3336) (actual time=0.299..2.84 rows=3336 loops=1)
+                -> Index lookup on cart_item using cart_id (cart_id=carts.cart_id)  (cost=0.983 rows=2.52) (actual time=0.00177..0.00211 rows=2.49 loops=3336)
+            -> Single-row index lookup on pv using PRIMARY (variant_id=cart_item.variant_id)  (cost=0.25 rows=1) (actual time=480e-6..508e-6 rows=1 loops=8311)
+        -> Single-row index lookup on products using PRIMARY (product_id=pv.product_id)  (cost=0.25 rows=1) (actual time=414e-6..441e-6 rows=1 loops=8311)
+

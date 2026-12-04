@@ -1,0 +1,2 @@
+-> Index range scan on p_v using idx_variants_stock over (stock_quantity < 5), with index condition: (p_v.stock_quantity < 5)  (cost=1749 rows=3885) (actual time=0.241..2.34 rows=3885 loops=1)
+

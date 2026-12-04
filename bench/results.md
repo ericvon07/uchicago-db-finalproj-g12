@@ -1,19 +1,23 @@
 # Benchmark results
 
-Measured 2026-12-04 06:19 UTC on Darwin arm64, Python 3.13.14. Median of 3 runs, in milliseconds (limit: 2000 ms).
+Measured 2026-12-04 18:00 UTC on Darwin arm64, Python 3.13.14. Median of 3 runs, in milliseconds (limit: 2000 ms).
 
-| Task | Stores | Run 1 (ms) | Run 2 (ms) | Run 3 (ms) | Median (ms) | Rows | Under 2 s | Plan |
-|---:|---|---:|---:|---:|---:|---:|:---:|---|
-| 1 | MySQL + MongoDB | 102.05 | 101.75 | 92.52 | 101.75 | 20123 | yes | [plan](plans/task_01.txt) |
-| 2 | MongoDB | 0.54 | 0.41 | 0.37 | 0.41 | 5 | yes | [plan](plans/task_02.txt) |
-| 3 | MySQL | 7.81 | 7.81 | 7.33 | 7.81 | 3885 | yes | [plan](plans/task_03.txt) |
-| 4 | MySQL | 10.25 | 10.21 | 9.98 | 10.21 | 2516 | yes | [plan](plans/task_04.txt) |
-| 5 | Redis | 14.56 | 10.21 | 9.88 | 10.21 | 5000 | yes | [plan](plans/task_05.txt) |
-| 6 | MongoDB | 1.03 | 0.51 | 0.51 | 0.51 | 5 | yes | [plan](plans/task_06.txt) |
-| 7 | MySQL | 23.58 | 21.07 | 19.98 | 21.07 | 3336 | yes | [plan](plans/task_07.txt) |
-| 8 | MySQL | 1.76 | 1.44 | 1.50 | 1.50 | 12 | yes | [plan](plans/task_08.txt) |
-| 9 | MySQL | 12.63 | 9.98 | 10.69 | 10.69 | 2 | yes | [plan](plans/task_09.txt) |
-| 10 | MySQL | 1.54 | 1.37 | 1.20 | 1.37 | 1 | yes | [plan](plans/task_10.txt) |
-| 11 | MySQL | 10.73 | 10.64 | 10.90 | 10.73 | 1 | yes | [plan](plans/task_11.txt) |
-| 12 | Neo4j | 105.61 | 36.64 | 29.29 | 36.64 | 3 | yes | [plan](plans/task_12.txt) |
-| 13 | MySQL | 56.49 | 45.56 | 50.23 | 50.23 | 10000 | yes | [plan](plans/task_13.txt) |
+Before: the schema in `setup/`. After: with the indexes in `bench/optimizations.py`.
+
+| Task | Stores | Before: runs | Before: median | After: runs | After: median | Change | Rows | Under 2 s |
+|---:|---|---|---:|---|---:|---:|---:|:---:|
+| 1 | MySQL + MongoDB | 143.78, 143.31, 136.09 | 143.31 | 135.83, 132.15, 143.27 | 135.83 | -5% | 20123 | yes |
+| 2 | MongoDB | 1.57, 0.63, 0.56 | 0.63 | 0.69, 0.58, 0.55 | 0.58 | -8% | 5 | yes |
+| 3 | MySQL | 11.36, 11.56, 11.18 | 11.36 | 10.93, 11.24, 11.48 | 11.24 | -1% | 3885 | yes |
+| 4 | MySQL | 14.98, 14.93, 15.70 | 14.98 | 15.00, 16.15, 15.27 | 15.27 | +2% | 2516 | yes |
+| 5 | Redis | 24.27, 14.04, 13.65 | 14.04 | 13.90, 13.71, 13.73 | 13.73 | -2% | 5000 | yes |
+| 6 | MongoDB | 1.67, 0.78, 0.61 | 0.78 | 1.21, 0.87, 0.74 | 0.87 | +12% | 5 | yes |
+| 7 | MySQL | 33.88, 33.43, 33.98 | 33.88 | 22.15, 18.71, 19.20 | 19.20 | -43% | 3336 | yes |
+| 8 | MySQL | 4.67, 2.32, 2.14 | 2.32 | 1.86, 0.90, 0.74 | 0.90 | -61% | 12 | yes |
+| 9 | MySQL | 26.49, 18.51, 16.20 | 18.51 | 0.91, 0.53, 0.56 | 0.56 | -97% | 2 | yes |
+| 10 | MySQL | 3.02, 2.13, 2.09 | 2.13 | 0.81, 0.59, 0.44 | 0.59 | -72% | 1 | yes |
+| 11 | MySQL | 16.40, 16.27, 17.03 | 16.40 | 2.69, 2.56, 2.66 | 2.66 | -84% | 1 | yes |
+| 12 | Neo4j | 233.97, 55.20, 53.06 | 55.20 | 49.26, 46.49, 49.19 | 49.19 | -11% | 3 | yes |
+| 13 | MySQL | 112.40, 97.50, 78.18 | 97.50 | 68.88, 68.13, 66.30 | 68.13 | -30% | 10000 | yes |
+
+Execution plans: `plans/task_NN_before.txt` and `plans/task_NN_after.txt`.

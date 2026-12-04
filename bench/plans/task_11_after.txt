@@ -1,0 +1,4 @@
+-> Aggregate: count(carts.cart_id), sum((carts.`status` <> 'converted'))  (cost=6102 rows=1) (actual time=3.27..3.27 rows=1 loops=1)
+    -> Filter: (carts.created_at >= <cache>((curdate() - interval 30 day)))  (cost=4077 rows=20254) (actual time=0.129..2.16 rows=11176 loops=1)
+        -> Covering index range scan on carts using idx_carts_created_status over ('2026-11-04 00:00:00' <= created_at)  (cost=4077 rows=20254) (actual time=0.128..1.46 rows=11176 loops=1)
+

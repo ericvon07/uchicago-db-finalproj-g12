@@ -1,0 +1,13 @@
+-> Nested loop inner join  (cost=11895 rows=643) (actual time=0.0846..21.9 rows=2 loops=1)
+    -> Nested loop inner join  (cost=9646 rows=6427) (actual time=0.082..17 rows=6468 loops=1)
+        -> Nested loop inner join  (cost=7397 rows=6427) (actual time=0.0807..13.1 rows=6468 loops=1)
+            -> Nested loop inner join  (cost=5147 rows=6427) (actual time=0.0798..9.55 rows=6468 loops=1)
+                -> Nested loop inner join  (cost=2898 rows=6427) (actual time=0.0785..5.96 rows=6468 loops=1)
+                    -> Table scan on returns  (cost=648 rows=6427) (actual time=0.0748..1.15 rows=6468 loops=1)
+                    -> Single-row index lookup on order_items using PRIMARY (order_item_id=`returns`.order_item_id)  (cost=0.25 rows=1) (actual time=581e-6..606e-6 rows=1 loops=6468)
+                -> Single-row index lookup on product_variants using PRIMARY (variant_id=order_items.variant_id)  (cost=0.25 rows=1) (actual time=396e-6..421e-6 rows=1 loops=6468)
+            -> Single-row index lookup on products using PRIMARY (product_id=product_variants.product_id)  (cost=0.25 rows=1) (actual time=391e-6..416e-6 rows=1 loops=6468)
+        -> Single-row index lookup on orders using PRIMARY (order_id=order_items.order_id)  (cost=0.25 rows=1) (actual time=445e-6..471e-6 rows=1 loops=6468)
+    -> Filter: (users.`name` = 'Sarah')  (cost=0.25 rows=0.1) (actual time=654e-6..654e-6 rows=309e-6 loops=6468)
+        -> Single-row index lookup on users using PRIMARY (user_id=orders.user_id)  (cost=0.25 rows=1) (actual time=467e-6..492e-6 rows=1 loops=6468)
+

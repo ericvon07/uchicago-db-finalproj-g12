@@ -1,188 +1,372 @@
 {
-  "measured_at": "2026-12-04 06:19 UTC",
+  "measured_at": "2026-12-04 18:00 UTC",
   "runs": 3,
-  "results": [
+  "before": [
     {
       "task": 1,
       "folder": "01_fashion_products_attributes",
       "stores": "MySQL + MongoDB",
       "runs_seconds": [
-        0.102045,
-        0.101755,
-        0.09252
+        0.143782,
+        0.143308,
+        0.136089
       ],
-      "median_seconds": 0.101755,
+      "median_seconds": 0.143308,
       "rows": 20123,
       "under_limit": true,
-      "plan_file": "bench/plans/task_01.txt"
+      "plan_file": "bench/plans/task_01_before.txt"
     },
     {
       "task": 2,
       "folder": "02_sarah_recent_views",
       "stores": "MongoDB",
       "runs_seconds": [
-        0.000541,
-        0.000407,
-        0.000372
+        0.001573,
+        0.00063,
+        0.000565
       ],
-      "median_seconds": 0.000407,
+      "median_seconds": 0.00063,
       "rows": 5,
       "under_limit": true,
-      "plan_file": "bench/plans/task_02.txt"
+      "plan_file": "bench/plans/task_02_before.txt"
     },
     {
       "task": 3,
       "folder": "03_low_stock_variants",
       "stores": "MySQL",
       "runs_seconds": [
-        0.00781,
-        0.007806,
-        0.007329
+        0.011364,
+        0.011557,
+        0.011183
       ],
-      "median_seconds": 0.007806,
+      "median_seconds": 0.011364,
       "rows": 3885,
       "under_limit": true,
-      "plan_file": "bench/plans/task_03.txt"
+      "plan_file": "bench/plans/task_03_before.txt"
     },
     {
       "task": 4,
       "folder": "04_fashion_blue_or_large",
       "stores": "MySQL",
       "runs_seconds": [
-        0.010247,
-        0.010205,
-        0.009977
+        0.014981,
+        0.014925,
+        0.0157
       ],
-      "median_seconds": 0.010205,
+      "median_seconds": 0.014981,
       "rows": 2516,
       "under_limit": true,
-      "plan_file": "bench/plans/task_04.txt"
+      "plan_file": "bench/plans/task_04_before.txt"
     },
     {
       "task": 5,
       "folder": "05_product_page_views",
       "stores": "Redis",
       "runs_seconds": [
-        0.014557,
-        0.010214,
-        0.009881
+        0.02427,
+        0.014044,
+        0.013654
       ],
-      "median_seconds": 0.010214,
+      "median_seconds": 0.014044,
       "rows": 5000,
       "under_limit": true,
-      "plan_file": "bench/plans/task_05.txt"
+      "plan_file": "bench/plans/task_05_before.txt"
     },
     {
       "task": 6,
       "folder": "06_sarah_search_terms",
       "stores": "MongoDB",
       "runs_seconds": [
-        0.001035,
-        0.000505,
-        0.000512
+        0.001668,
+        0.000782,
+        0.000606
       ],
-      "median_seconds": 0.000512,
+      "median_seconds": 0.000782,
       "rows": 5,
       "under_limit": true,
-      "plan_file": "bench/plans/task_06.txt"
+      "plan_file": "bench/plans/task_06_before.txt"
     },
     {
       "task": 7,
       "folder": "07_active_carts",
       "stores": "MySQL",
       "runs_seconds": [
-        0.023581,
-        0.021065,
-        0.019978
+        0.03388,
+        0.03343,
+        0.033975
       ],
-      "median_seconds": 0.021065,
+      "median_seconds": 0.03388,
       "rows": 3336,
       "under_limit": true,
-      "plan_file": "bench/plans/task_07.txt"
+      "plan_file": "bench/plans/task_07_before.txt"
     },
     {
       "task": 8,
       "folder": "08_sarah_orders",
       "stores": "MySQL",
       "runs_seconds": [
-        0.00176,
-        0.001443,
-        0.0015
+        0.004667,
+        0.002324,
+        0.002144
       ],
-      "median_seconds": 0.0015,
+      "median_seconds": 0.002324,
       "rows": 12,
       "under_limit": true,
-      "plan_file": "bench/plans/task_08.txt"
+      "plan_file": "bench/plans/task_08_before.txt"
     },
     {
       "task": 9,
       "folder": "09_sarah_returns",
       "stores": "MySQL",
       "runs_seconds": [
-        0.012626,
-        0.009977,
-        0.010689
+        0.026485,
+        0.018507,
+        0.016203
       ],
-      "median_seconds": 0.010689,
+      "median_seconds": 0.018507,
       "rows": 2,
       "under_limit": true,
-      "plan_file": "bench/plans/task_09.txt"
+      "plan_file": "bench/plans/task_09_before.txt"
     },
     {
       "task": 10,
       "folder": "10_sarah_days_between_purchases",
       "stores": "MySQL",
       "runs_seconds": [
-        0.001536,
-        0.001373,
-        0.001196
+        0.003022,
+        0.002134,
+        0.002086
       ],
-      "median_seconds": 0.001373,
+      "median_seconds": 0.002134,
       "rows": 1,
       "under_limit": true,
-      "plan_file": "bench/plans/task_10.txt"
+      "plan_file": "bench/plans/task_10_before.txt"
     },
     {
       "task": 11,
       "folder": "11_unconverted_carts_pct",
       "stores": "MySQL",
       "runs_seconds": [
-        0.010727,
-        0.010636,
-        0.010905
+        0.016401,
+        0.01627,
+        0.017034
       ],
-      "median_seconds": 0.010727,
+      "median_seconds": 0.016401,
       "rows": 1,
       "under_limit": true,
-      "plan_file": "bench/plans/task_11.txt"
+      "plan_file": "bench/plans/task_11_before.txt"
     },
     {
       "task": 12,
       "folder": "12_bought_with_headphones",
       "stores": "Neo4j",
       "runs_seconds": [
-        0.10561,
-        0.036637,
-        0.029289
+        0.233966,
+        0.055198,
+        0.053061
       ],
-      "median_seconds": 0.036637,
+      "median_seconds": 0.055198,
       "rows": 3,
       "under_limit": true,
-      "plan_file": "bench/plans/task_12.txt"
+      "plan_file": "bench/plans/task_12_before.txt"
     },
     {
       "task": 13,
       "folder": "13_users_last_purchase",
       "stores": "MySQL",
       "runs_seconds": [
-        0.056489,
-        0.045561,
-        0.050234
+        0.112404,
+        0.097499,
+        0.078182
       ],
-      "median_seconds": 0.050234,
+      "median_seconds": 0.097499,
       "rows": 10000,
       "under_limit": true,
-      "plan_file": "bench/plans/task_13.txt"
+      "plan_file": "bench/plans/task_13_before.txt"
+    }
+  ],
+  "after": [
+    {
+      "task": 1,
+      "folder": "01_fashion_products_attributes",
+      "stores": "MySQL + MongoDB",
+      "runs_seconds": [
+        0.135828,
+        0.132152,
+        0.14327
+      ],
+      "median_seconds": 0.135828,
+      "rows": 20123,
+      "under_limit": true,
+      "plan_file": "bench/plans/task_01_after.txt"
+    },
+    {
+      "task": 2,
+      "folder": "02_sarah_recent_views",
+      "stores": "MongoDB",
+      "runs_seconds": [
+        0.00069,
+        0.000578,
+        0.000549
+      ],
+      "median_seconds": 0.000578,
+      "rows": 5,
+      "under_limit": true,
+      "plan_file": "bench/plans/task_02_after.txt"
+    },
+    {
+      "task": 3,
+      "folder": "03_low_stock_variants",
+      "stores": "MySQL",
+      "runs_seconds": [
+        0.010928,
+        0.011236,
+        0.011484
+      ],
+      "median_seconds": 0.011236,
+      "rows": 3885,
+      "under_limit": true,
+      "plan_file": "bench/plans/task_03_after.txt"
+    },
+    {
+      "task": 4,
+      "folder": "04_fashion_blue_or_large",
+      "stores": "MySQL",
+      "runs_seconds": [
+        0.015005,
+        0.016146,
+        0.015272
+      ],
+      "median_seconds": 0.015272,
+      "rows": 2516,
+      "under_limit": true,
+      "plan_file": "bench/plans/task_04_after.txt"
+    },
+    {
+      "task": 5,
+      "folder": "05_product_page_views",
+      "stores": "Redis",
+      "runs_seconds": [
+        0.0139,
+        0.013712,
+        0.013732
+      ],
+      "median_seconds": 0.013732,
+      "rows": 5000,
+      "under_limit": true,
+      "plan_file": "bench/plans/task_05_after.txt"
+    },
+    {
+      "task": 6,
+      "folder": "06_sarah_search_terms",
+      "stores": "MongoDB",
+      "runs_seconds": [
+        0.001213,
+        0.000874,
+        0.000741
+      ],
+      "median_seconds": 0.000874,
+      "rows": 5,
+      "under_limit": true,
+      "plan_file": "bench/plans/task_06_after.txt"
+    },
+    {
+      "task": 7,
+      "folder": "07_active_carts",
+      "stores": "MySQL",
+      "runs_seconds": [
+        0.022147,
+        0.01871,
+        0.019204
+      ],
+      "median_seconds": 0.019204,
+      "rows": 3336,
+      "under_limit": true,
+      "plan_file": "bench/plans/task_07_after.txt"
+    },
+    {
+      "task": 8,
+      "folder": "08_sarah_orders",
+      "stores": "MySQL",
+      "runs_seconds": [
+        0.00186,
+        0.000899,
+        0.000742
+      ],
+      "median_seconds": 0.000899,
+      "rows": 12,
+      "under_limit": true,
+      "plan_file": "bench/plans/task_08_after.txt"
+    },
+    {
+      "task": 9,
+      "folder": "09_sarah_returns",
+      "stores": "MySQL",
+      "runs_seconds": [
+        0.000905,
+        0.000527,
+        0.000556
+      ],
+      "median_seconds": 0.000556,
+      "rows": 2,
+      "under_limit": true,
+      "plan_file": "bench/plans/task_09_after.txt"
+    },
+    {
+      "task": 10,
+      "folder": "10_sarah_days_between_purchases",
+      "stores": "MySQL",
+      "runs_seconds": [
+        0.000814,
+        0.000589,
+        0.000442
+      ],
+      "median_seconds": 0.000589,
+      "rows": 1,
+      "under_limit": true,
+      "plan_file": "bench/plans/task_10_after.txt"
+    },
+    {
+      "task": 11,
+      "folder": "11_unconverted_carts_pct",
+      "stores": "MySQL",
+      "runs_seconds": [
+        0.002686,
+        0.002561,
+        0.002663
+      ],
+      "median_seconds": 0.002663,
+      "rows": 1,
+      "under_limit": true,
+      "plan_file": "bench/plans/task_11_after.txt"
+    },
+    {
+      "task": 12,
+      "folder": "12_bought_with_headphones",
+      "stores": "Neo4j",
+      "runs_seconds": [
+        0.049255,
+        0.046494,
+        0.04919
+      ],
+      "median_seconds": 0.04919,
+      "rows": 3,
+      "under_limit": true,
+      "plan_file": "bench/plans/task_12_after.txt"
+    },
+    {
+      "task": 13,
+      "folder": "13_users_last_purchase",
+      "stores": "MySQL",
+      "runs_seconds": [
+        0.068882,
+        0.068134,
+        0.066299
+      ],
+      "median_seconds": 0.068134,
+      "rows": 10000,
+      "under_limit": true,
+      "plan_file": "bench/plans/task_13_after.txt"
     }
   ]
 }

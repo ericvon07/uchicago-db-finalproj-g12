@@ -1,0 +1,165 @@
+MySQL part (EXPLAIN ANALYZE):
+-> Sort: products.product_id, p_v.variant_id  (actual time=21.5..22.6 rows=20123 loops=1)
+    -> Stream results  (cost=4783 rows=12904) (actual time=0.202..18 rows=20123 loops=1)
+        -> Nested loop inner join  (cost=4783 rows=12904) (actual time=0.201..13.6 rows=20123 loops=1)
+            -> Index lookup on products using category_id (category_id='2')  (cost=267 rows=2519) (actual time=0.194..1.2 rows=2519 loops=1)
+            -> Index lookup on p_v using product_id (product_id=products.product_id)  (cost=1.28 rows=5.12) (actual time=0.00313..0.0044 rows=7.99 loops=2519)
+
+
+MongoDB part (explain executionStats):
+Summary:
+{
+  "winningPlan": {
+    "stage": "FETCH",
+    "inputStage": {
+      "stage": "IXSCAN",
+      "keyPattern": {
+        "category": 1
+      },
+      "indexName": "idx_category",
+      "isMultiKey": false,
+      "multiKeyPaths": {
+        "category": []
+      },
+      "isUnique": false,
+      "isSparse": false,
+      "isPartial": false,
+      "indexVersion": 2,
+      "direction": "forward",
+      "indexBounds": {
+        "category": [
+          "[\"Fashion\", \"Fashion\"]"
+        ]
+      }
+    }
+  },
+  "nReturned": 2519,
+  "totalKeysExamined": 2519,
+  "totalDocsExamined": 2519,
+  "executionTimeMillis": 1
+}
+
+Full explain output:
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "ecommerce.products",
+    "indexFilterSet": false,
+    "parsedQuery": {
+      "category": {
+        "$eq": "Fashion"
+      }
+    },
+    "queryHash": "2EBC9A51",
+    "planCacheKey": "DD0A5B62",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "winningPlan": {
+      "stage": "FETCH",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "category": 1
+        },
+        "indexName": "idx_category",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "category": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "category": [
+            "[\"Fashion\", \"Fashion\"]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 2519,
+    "executionTimeMillis": 1,
+    "totalKeysExamined": 2519,
+    "totalDocsExamined": 2519,
+    "executionStages": {
+      "stage": "FETCH",
+      "nReturned": 2519,
+      "executionTimeMillisEstimate": 0,
+      "works": 2520,
+      "advanced": 2519,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 2,
+      "restoreState": 2,
+      "isEOF": 1,
+      "docsExamined": 2519,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 2519,
+        "executionTimeMillisEstimate": 0,
+        "works": 2520,
+        "advanced": 2519,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 2,
+        "restoreState": 2,
+        "isEOF": 1,
+        "keyPattern": {
+          "category": 1
+        },
+        "indexName": "idx_category",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "category": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "category": [
+            "[\"Fashion\", \"Fashion\"]"
+          ]
+        },
+        "keysExamined": 2519,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0
+      }
+    }
+  },
+  "command": {
+    "find": "products",
+    "filter": {
+      "category": "Fashion"
+    },
+    "$db": "ecommerce"
+  },
+  "serverInfo": {
+    "host": "3f45c5abaa79",
+    "port": 27017,
+    "version": "7.0.48",
+    "gitVersion": "6937736f0539a5d4c8edb2970255b9369cb385a5"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "forceClassicEngine"
+  },
+  "ok": 1.0
+}

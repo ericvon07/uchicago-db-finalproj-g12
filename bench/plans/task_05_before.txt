@@ -1,0 +1,1 @@
+Redis has no execution plan. The task is one command, ZRANGE product_views 0 -1 REV WITHSCORES, on a sorted set: O(log N + M) for N members and M returned.

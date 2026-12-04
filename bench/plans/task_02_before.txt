@@ -32,7 +32,7 @@ Summary:
             "[\"product_view\", \"product_view\"]"
           ],
           "timestamp": [
-            "[new Date(9223372036854775807), new Date(1780553981597)]"
+            "[new Date(9223372036854775807), new Date(1780596045207)]"
           ]
         }
       }
@@ -64,7 +64,7 @@ Full explain output:
         },
         {
           "timestamp": {
-            "$gte": "2026-06-04 06:19:41.597000"
+            "$gte": "2026-06-04 18:00:45.207000"
           }
         }
       ]
@@ -107,7 +107,7 @@ Full explain output:
               "[\"product_view\", \"product_view\"]"
             ],
             "timestamp": [
-              "[new Date(9223372036854775807), new Date(1780553981597)]"
+              "[new Date(9223372036854775807), new Date(1780596045207)]"
             ]
           }
         }
@@ -128,7 +128,7 @@ Full explain output:
             "$and": [
               {
                 "timestamp": {
-                  "$gte": "2026-06-04 06:19:41.597000"
+                  "$gte": "2026-06-04 18:00:45.207000"
                 }
               },
               {
@@ -235,7 +235,7 @@ Full explain output:
               "[\"product_view\", \"product_view\"]"
             ],
             "timestamp": [
-              "[new Date(9223372036854775807), new Date(1780553981597)]"
+              "[new Date(9223372036854775807), new Date(1780596045207)]"
             ]
           },
           "keysExamined": 5,
@@ -252,7 +252,7 @@ Full explain output:
       "user_id": 101,
       "event_type": "product_view",
       "timestamp": {
-        "$gte": "2026-06-04 06:19:41.597000"
+        "$gte": "2026-06-04 18:00:45.207000"
       }
     },
     "sort": {

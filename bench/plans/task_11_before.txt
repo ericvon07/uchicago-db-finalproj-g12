@@ -1,0 +1,4 @@
+-> Aggregate: count(carts.cart_id), sum((carts.`status` <> 'converted'))  (cost=7636 rows=1) (actual time=20.6..20.6 rows=1 loops=1)
+    -> Filter: (carts.created_at >= <cache>((curdate() - interval 30 day)))  (cost=3854 rows=37820) (actual time=0.615..19.5 rows=11176 loops=1)
+        -> Table scan on carts  (cost=3854 rows=113472) (actual time=0.613..14.6 rows=113332 loops=1)
+

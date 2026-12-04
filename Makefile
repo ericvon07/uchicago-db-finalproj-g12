@@ -59,7 +59,13 @@ big: generate-big schema
 validate:
 	.venv/bin/python -m datagen.big.validate
 
-.PHONY: bench
+.PHONY: bench optimize unoptimize
 
-bench:           ## Time the 13 tasks (median of 3 runs) and save the execution plans
+bench:           ## Time the 13 tasks before and after the optimizations, and save the plans
 	$(PYTHON) -m bench.run
+
+optimize:        ## Create the indexes in bench/optimizations.py
+	$(PYTHON) -m bench.optimizations apply
+
+unoptimize:      ## Drop the indexes in bench/optimizations.py
+	$(PYTHON) -m bench.optimizations drop

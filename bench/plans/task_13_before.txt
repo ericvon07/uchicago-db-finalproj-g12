@@ -1,0 +1,5 @@
+-> Group aggregate: max(orders.order_date), count(distinct orders.order_id)  (cost=43543 rows=9567) (actual time=0.0637..79.9 rows=10000 loops=1)
+    -> Nested loop left join  (cost=34084 rows=94581) (actual time=0.0539..67.9 rows=100001 loops=1)
+        -> Index scan on users using PRIMARY  (cost=981 rows=9567) (actual time=0.0395..1.55 rows=10000 loops=1)
+        -> Index lookup on orders using user_id (user_id=users.user_id)  (cost=2.47 rows=9.89) (actual time=0.00486..0.00602 rows=10 loops=10000)
+
