@@ -58,3 +58,8 @@ big: generate-big schema
 
 validate:
 	.venv/bin/python -m datagen.big.validate
+
+.PHONY: bench
+
+bench:           ## Time the 13 tasks (median of 3 runs) and save the execution plans
+	$(PYTHON) -m bench.run

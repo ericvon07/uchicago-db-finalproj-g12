@@ -1,0 +1,9 @@
+-> Sort: products.product_id  (actual time=9.71..9.75 rows=2516 loops=1)
+    -> Table scan on <temporary>  (cost=3236..3248 rows=817) (actual time=9.43..9.57 rows=2516 loops=1)
+        -> Temporary table with deduplication  (cost=3236..3236 rows=817) (actual time=9.43..9.43 rows=2516 loops=1)
+            -> Nested loop inner join  (cost=3154 rows=817) (actual time=0.0381..8.26 rows=7751 loops=1)
+                -> Filter: ((p_v.stock_quantity > 0) and ((p_v.size = 'L') or (p_v.color = 'Blue')))  (cost=2586 rows=1622) (actual time=0.035..5.2 rows=8686 loops=1)
+                    -> Table scan on p_v  (cost=2586 rows=25619) (actual time=0.0335..3.33 rows=26047 loops=1)
+                -> Filter: (products.category_id = '2')  (cost=0.25 rows=0.504) (actual time=220e-6..266e-6 rows=0.892 loops=8686)
+                    -> Single-row index lookup on products using PRIMARY (product_id=p_v.product_id)  (cost=0.25 rows=1) (actual time=137e-6..155e-6 rows=1 loops=8686)
+

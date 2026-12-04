@@ -1,0 +1,3 @@
+-> Filter: (p_v.stock_quantity < 5)  (cost=2586 rows=8539) (actual time=0.0325..4.01 rows=3885 loops=1)
+    -> Table scan on p_v  (cost=2586 rows=25619) (actual time=0.0318..3.35 rows=26047 loops=1)
+
